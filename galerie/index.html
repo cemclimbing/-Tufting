@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galerie - ʀᴜɢ₃ Tufting</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      color: #222;
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start; /* aligne tout à gauche */
+    }
+    a.return-link {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #222;
+      text-decoration: none;
+      margin-bottom: 40px;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      width: 100%;
+    }
+    .gallery-item {
+      width: 100%;
+      padding-top: 100%; /* carré */
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background-color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      border-radius: 8px;
+    }
+    .gallery-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Lightbox */
+    #lightboxOverlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    #lightboxOverlay img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="/" class="return-link">Retourner au site</a>
+
+    <div class="gallery" id="gallery">
+      <div class="gallery-item">
+        <img src="tapis1.png" alt="Création 1" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="tapis2.png" alt="Création 2" loading="lazy" />
+      </div>
+      <div class="gallery-item">
+        <img src="tapis3.png" alt="Création 3" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <div id="lightboxOverlay" aria-hidden="true" tabindex="-1">
+    <img src="" alt="Image agrandie" />
+  </div>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  const lightbox = document.getElementById('lightboxOverlay');
+  const lightboxImage = lightbox.querySelector('img');
+
+  gallery.addEventListener('click', (e) => {
+    if(e.target.tagName === 'IMG') {
+      lightboxImage.src = e.target.src;
+      lightboxImage.alt = e.target.alt;
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden', 'false');
+      lightbox.focus();
+    }
+  });
+
+  lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImage.src = '';
+    lightboxImage.alt = '';
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === "Escape" && lightbox.style.display === 'flex') {
+      lightbox.style.display = 'none';
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.src = '';
+      lightboxImage.alt = '';
+    }
+  });
+</script>
+
+</body>
+</html>
